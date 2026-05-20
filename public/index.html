@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .info {
+      padding: 15px;
+    }
+
+    .titulo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .linha {
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .nota {
+      margin-top: 10px;
+      background: #22c55e;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎬 Catálogo de Filmes</h1>
+
+  <div class="container" id="container"></div>
+
+  <script>
+    async function carregarFilmes() {
+      const resposta = await fetch('/api/filmes');
+      const filmes = await resposta.json();
+
+      const container = document.getElementById('container');
+
+      filmes.forEach(filme => {
+        container.innerHTML += `
+          <div class="card">
+            <img src="${filme.imagem}" alt="${filme.titulo}">
+
+            <div class="info">
+              <div class="titulo">${filme.titulo}</div>
+
+              <div class="linha">🎭 Gênero: ${filme.genero}</div>
+              <div class="linha">📅 Ano: ${filme.ano}</div>
+
+              <div class="nota">⭐ ${filme.nota}</div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    carregarFilmes();
+  </script>
+
+</body>
+</html>
